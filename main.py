@@ -121,12 +121,13 @@ def _rho(n):
 def _factor_into(n, out):
     # Append the prime factors of n (with multiplicity) to out.
     stack = [n]
+    primes = _SMALL_PRIMES
     while stack:
         m = stack.pop()
         if m == 1:
             continue
         # Strip small factors first; this also settles smooth numbers.
-        for p in _SMALL_PRIMES:
+        for p in primes:
             if p * p > m:
                 break
             if m % p == 0:
@@ -185,7 +186,7 @@ def main():
     data = None
     out_path = None
     if in_dir:
-        names = os.listdir(in_dir)
+        names = sorted(os.listdir(in_dir))
         if names:
             in_path = os.path.join(in_dir, names[0])
             with open(in_path, "rb") as f:
@@ -193,7 +194,7 @@ def main():
             stem = os.path.splitext(names[0])[0]
             out_path = os.path.join(out_dir or "/output", stem + ".out")
     elif os.path.isdir("/input"):
-        names = os.listdir("/input")
+        names = sorted(os.listdir("/input"))
         if names:
             with open(os.path.join("/input", names[0]), "rb") as f:
                 data = f.read()
